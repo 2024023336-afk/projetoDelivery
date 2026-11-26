@@ -1,0 +1,24 @@
+<section class="menu-page">
+  <header class="page-top">
+    <div><h1>Cardápio</h1></div>
+    <span class="orders-icon">🍔</span>
+  </header>
+
+
+
+ 
+
+  <div class="menu-grid">
+    @for (item of itens; track item.nome) {
+      <article class="menu-item-card">
+        <div class="menu-item-icon">
+          @if (item.categoria === 'Hambúrgueres') { 🍔 }
+          @else if (item.categoria === 'Acompanhamentos') { 🍟 }
+          @else { 🥤 }
+        </div>
+        <div class="menu-item-info"><span class="menu-category">{{ item.categoria }}</span><h2>{{ item.nome }}</h2><p>{{ item.descricao }}</p></div>
+        <strong class="menu-price">{{ item.valor | currency:'BRL' }}</strong>
+      </article>
+    }
+  </div>
+</section>

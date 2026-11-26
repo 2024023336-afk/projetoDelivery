@@ -1,0 +1,56 @@
+<section class="orders-page">
+  <header class="page-top">
+    <div><h1>Pedidos</h1></div>
+    <span class="orders-icon">🛍️</span>
+  </header>
+
+  <section class="form-card">
+    <div class="card-title"><div><span class="eyebrow">NOVO REGISTRO</span><h2>{{ editandoId() ? 'Editar pedido' : 'Cadastrar pedido' }}</h2></div><span class="form-symbol">＋</span></div>
+    <form (ngSubmit)="salvar()">
+      <div class="form-grid">
+        <label>Nome do cliente<input name="cliente" [(ngModel)]="cliente" ></label>
+        <label>Produto do cardápio
+          <select name="produto" [(ngModel)]="produto" (ngModelChange)="selecionarProduto()" required>
+            <option value="" disabled>Selecione um produto</option>
+            @for (item of cardapio; track item.nome) {
+              <option [value]="item.nome">{{ item.nome }} - {{ item.valor | currency:'BRL' }}</option>
+            }
+          </select>
+        </label>
+        <label>Quantidade<input name="quantidade" type="number" min="1" [(ngModel)]="quantidade" (ngModelChange)="atualizarQuantidade()" required></label>
+        <label>Valor total (R$)<input name="valor" type="number" min="0" step="0.01" [(ngModel)]="valor" readonly></label>
+        <label>Status
+          <select name="status" [(ngModel)]="status">
+            <option>Recebido</option><option>Em preparo</option><option>Saiu para entrega</option><option>Entregue</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">{{ editandoId() ? 'Salvar alterações' : 'Adicionar pedido' }} <span>→</span></button>
+        @if (editandoId()) { <button class="secondary-button" type="button" (click)="limpar()">Cancelar edição</button> }
+      </div>
+    </form>
+  </section>
+
+  <section class="list-section">
+    <div class="list-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Pedidos cadastrados</h2></div><span class="count-pill">{{ pedidosService.items().length }} pedido(s)</span></div>
+    @if (pedidosService.items().length === 0) {
+      <div class="empty-state"><span>📦</span><b>Nenhum pedido por enquanto</b><p>Use o formulário acima para cadastrar o primeiro pedido.</p></div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CLIENTE</th><th>PRODUTO</th><th>QTD.</th><th>VALOR</th><th>STATUS</th><th>AÇÕES</th></tr></thead>
+          <tbody>
+            @for (pedido of pedidosService.items(); track pedido.id) {
+              <tr>
+                <td class="customer">{{ pedido.cliente }}</td><td>{{ pedido.produto }}</td><td>{{ pedido.quantidade }}</td><td class="price">{{ pedido.valor | currency:'BRL' }}</td>
+                <td><span class="status-pill" [class.delivered]="pedido.status === 'Entregue'">{{ pedido.status }}</span></td>
+                <td class="actions"><button type="button" class="edit-button" (click)="editar(pedido)">Editar</button><button type="button" class="delete-button" (click)="excluir(pedido.id)">Excluir</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>
